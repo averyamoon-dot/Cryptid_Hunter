@@ -153,3 +153,5 @@ func change_state(state_name : String):
 			state_machine.call_deferred("change_state",state_machine.idle_state)
 		"walk_cutscene":
 			state_machine.call_deferred("change_state",state_machine.walk_cutscene_state)
+		"no_control":
+			state_machine.call_deferred("change_state",state_machine.no_control_state)

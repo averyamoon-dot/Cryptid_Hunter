@@ -12,3 +12,4 @@ extends StateMachine
 @export var taking_picture: State
 @export var hiding_state: State
 @export var looking_state: State
+@export var no_control_state: State

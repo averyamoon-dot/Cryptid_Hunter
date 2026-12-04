@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dkgoy3cjwqvwh" path="res://Levels/LevelObjects/Pitfall/pitfall.gd" id="1_24c41"]
 [ext_resource type="Material" uid="uid://cem05lj7fpwjp" path="res://Levels/test_level/Materials/hiddenMaterial.tres" id="2_oia2j"]
+[ext_resource type="AudioStream" uid="uid://y40rborpi85b" path="res://Levels/LevelObjects/Pitfall/falling.wav" id="2_ttse1"]
 [ext_resource type="Texture2D" uid="uid://duyqxclhcj5kh" path="res://Levels/LevelObjects/Pitfall/pit_trap.png" id="2_wklse"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b1lth"]
@@ -14,6 +15,7 @@ radius = 50.0
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_24c41")
+pitfall_sound = ExtResource("2_ttse1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=564793852]
 material = ExtResource("2_oia2j")

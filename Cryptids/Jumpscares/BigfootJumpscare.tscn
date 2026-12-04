@@ -4,6 +4,8 @@
 [ext_resource type="AudioStream" uid="uid://lxp10vq8qkov" path="res://Cryptids/Bigfoot/Sounds/bigfoot_jumpscare2.wav" id="2_6cayq"]
 [ext_resource type="Texture2D" uid="uid://bve0e23d1psc4" path="res://Cryptids/Bigfoot/assets/jumpscare/jumpscare1.png" id="2_i4fis"]
 [ext_resource type="Texture2D" uid="uid://4u7ptlddynj6" path="res://Cryptids/Bigfoot/assets/jumpscare/jumpscare2.png" id="3_6cayq"]
+[ext_resource type="AudioStream" uid="uid://ch076yc5d6t8i" path="res://Levels/LevelObjects/BearTrap/beartrap.wav" id="3_rbvbl"]
+[ext_resource type="AudioStream" uid="uid://ckhn8vugsopww" path="res://Levels/LevelObjects/Pitfall/pitfall.wav" id="4_byrm1"]
 [ext_resource type="Texture2D" uid="uid://cpdmkri7hgxx7" path="res://Cryptids/Bigfoot/assets/jumpscare/jumpscare3.png" id="4_rbvbl"]
 [ext_resource type="Texture2D" uid="uid://ci8adwkq3jp2s" path="res://Cryptids/Bigfoot/assets/jumpscare/jumpscare4.png" id="5_byrm1"]
 [ext_resource type="Texture2D" uid="uid://6po2f4fofgod" path="res://Cryptids/Bigfoot/assets/jumpscare/jumpscare5.png" id="6_cy2uc"]
@@ -122,6 +124,8 @@ animation_player = NodePath("AnimationPlayer")
 camera = NodePath("Camera2D")
 sprite = NodePath("AnimatedSprite2D")
 jumpscare_sound = ExtResource("2_6cayq")
+beartrap_sound = ExtResource("3_rbvbl")
+pitfall_sound = ExtResource("4_byrm1")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2051839264]
 libraries/ = SubResource("AnimationLibrary_y66v0")

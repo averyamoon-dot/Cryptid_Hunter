@@ -23,7 +23,7 @@ func play_jumpscare_sound() -> void:
 	AudioController.play_sound(jumpscare_sound, 0.8, 0.8)
 	
 func play_beartrap_sound() -> void:
-	AudioController.play_sound(jumpscare_sound)
+	AudioController.play_sound(beartrap_sound)
 
 func play_pitfall_sound() -> void:
-	AudioController.play_sound(jumpscare_sound)
+	AudioController.play_sound(pitfall_sound)
