@@ -158,7 +158,7 @@ func play_animation(animation_name: String, animation_speed) -> void:
 	
 func _on_killzone_body_entered(body: Node2D) -> void:
 	if body is Player and !player.is_hidden:
-		body.die()
+		body.die("bigfoot")
 		
 func on_noise_heard(pos: Vector2, radius: float, source: Node) -> void:
 	if source == self or can_see_player: 
@@ -202,7 +202,7 @@ func catch_hidden_player() -> void:
 	hiding_target = null
 	velocity = Vector2.ZERO
 	clear_path()
-	player.die() 
+	player.die("bigfoot") 
 
 func _on_roar_cooldown_timer_timeout() -> void:
 	roar_available = true

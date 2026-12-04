@@ -14,10 +14,10 @@ func _ready():
 	animation_player.play("fade_in")
 	#AudioController.play_music(music)
 	
-func on_player_death() -> void:
-	#AudioController.stop_music()
+func on_player_death(killer: String) -> void:
 	jumpscare.set_jumpscare_camera()
-	jumpscare.play_animation()
+	jumpscare.play_animation(killer)
+	
 	await get_tree().create_timer(2).timeout
 	get_tree().call_deferred("change_scene_to_packed", game_over)
 	#if game_over:

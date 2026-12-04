@@ -1,7 +1,7 @@
 class_name Player
 extends CharacterBody2D
 
-signal player_died
+signal player_died(killer: String)
 
 @export_category("Parameters")
 @export_group("Sprinting")
@@ -98,8 +98,8 @@ func update_facing(delta: float) -> void:
 
 
 
-func die():
-	player_died.emit()
+func die(killer: String):
+	player_died.emit(killer)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("debug_1"):
