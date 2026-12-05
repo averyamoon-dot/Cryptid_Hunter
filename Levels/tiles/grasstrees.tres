@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dt7ou50q23sdo" path="res://Levels/test_level/assets/shadow.png" id="6_0sphh"]
 [ext_resource type="Texture2D" uid="uid://tjmpriulcrg4" path="res://assets/campfire.png" id="6_qdwaj"]
 [ext_resource type="Texture2D" uid="uid://bkm3po44mp8ym" path="res://Levels/test_level/assets/tunnel_tiles.png" id="8_j50ip"]
+[ext_resource type="Texture2D" uid="uid://cv652414aeqgy" path="res://Levels/test_level/assets/swamp_tileset.png" id="9_6tmgk"]
 [ext_resource type="Texture2D" uid="uid://cesdisha2a28m" path="res://Levels/test_level/assets/updated_forest.png" id="9_j50ip"]
 [ext_resource type="Texture2D" uid="uid://dnrhj3h025ew2" path="res://Levels/test_level/assets/treestump_foreground.png" id="11_qdwaj"]
 
@@ -176,6 +177,19 @@ texture_region_size = Vector2i(250, 250)
 texture = ExtResource("6_qdwaj")
 texture_region_size = Vector2i(250, 250)
 0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4bp0r"]
+texture = ExtResource("9_6tmgk")
+texture_region_size = Vector2i(250, 250)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-125, -125, 125, -125, 125, 125, -125, 125)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-125, -125, 125, -125, 125, 125, -125, 125)
+4:1/0 = 0
+2:2/0 = 0
+2:2/0/modulate = Color(0.8039216, 0.9607843, 0.8039216, 0.14509805)
+3:2/0 = 0
+3:2/0/modulate = Color(0.8039216, 0.9607843, 0.8039216, 0.14509805)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qrdem"]
 texture = ExtResource("5_kmisr")
@@ -489,3 +503,4 @@ sources/7 = SubResource("TileSetAtlasSource_qdwaj")
 sources/8 = SubResource("TileSetAtlasSource_cxm8i")
 sources/12 = SubResource("TileSetAtlasSource_6tmgk")
 sources/13 = SubResource("TileSetAtlasSource_wyy2e")
+sources/14 = SubResource("TileSetAtlasSource_4bp0r")
