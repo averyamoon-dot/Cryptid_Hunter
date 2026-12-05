@@ -5,3 +5,4 @@
 [resource]
 shader = ExtResource("1_g754y")
 shader_parameter/saturation = 0.0
+shader_parameter/color_boost = 1.5
