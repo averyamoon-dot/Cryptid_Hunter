@@ -89,8 +89,10 @@ radius = 80.399
 radius = 200.0
 
 [node name="BigFoot" type="CharacterBody2D" unique_id=1548413406 node_paths=PackedStringArray("state_machine", "sprite", "vision_cone", "ray_cast", "collision", "killzone")]
+z_index = 1
 collision_layer = 4
 script = ExtResource("1_5mpya")
+debug_line = true
 state_machine = NodePath("StateMachine")
 sprite = NodePath("Sprite2D")
 vision_cone = NodePath("VisionCone")
