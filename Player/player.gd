@@ -1,7 +1,7 @@
 class_name Player
 extends CharacterBody2D
 
-signal player_died
+signal player_died(killer: String)
 
 @export_category("Parameters")
 @export_group("Sprinting")
@@ -41,7 +41,7 @@ var is_hidden = false
 @onready var camera: Camera2D = $Camera2D
 
 var remaining_sprint_time: float
-var facing: Vector2 = Vector2.RIGHT
+var facing: Vector2 = Vector2.UP
 var vision_angle: float = 0.0    
 var roar_position: Vector2
 var cryptid_seen: bool = false
@@ -98,8 +98,8 @@ func update_facing(delta: float) -> void:
 
 
 
-func die():
-	player_died.emit()
+func die(killer: String):
+	player_died.emit(killer)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("debug_1"):
@@ -146,3 +146,12 @@ func _on_interaction_area_area_exited(area: Area2D) -> void:
 func on_bigfoot_roar(pos: Vector2) -> void:
 	roar_position = pos
 	state_machine.change_state(state_machine.looking_state)
+	
+func change_state(state_name : String):
+	match state_name:
+		"idle":
+			state_machine.call_deferred("change_state",state_machine.idle_state)
+		"walk_cutscene":
+			state_machine.call_deferred("change_state",state_machine.walk_cutscene_state)
+		"no_control":
+			state_machine.call_deferred("change_state",state_machine.no_control_state)

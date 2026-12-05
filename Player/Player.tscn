@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dqdw12kodaiyl" path="res://Player/States/crouch_state.gd" id="7_s1rgi"]
 [ext_resource type="Texture2D" uid="uid://218ie72x51sn" path="res://Player/Assets/Idle/idle1.png" id="8_3mea3"]
 [ext_resource type="Script" uid="uid://bp3rk77wibemt" path="res://Player/States/tired.gd" id="8_j23h2"]
+[ext_resource type="Script" uid="uid://cxgd7t0aqjnou" path="res://Player/States/walk_cutscene.gd" id="8_s0mko"]
 [ext_resource type="Script" uid="uid://ppslpisv5kgm" path="res://Player/camera_2d.gd" id="9_0j2ni"]
 [ext_resource type="Texture2D" uid="uid://d3iun6qghklm0" path="res://Player/Assets/Idle/idle2.png" id="9_7v5gs"]
 [ext_resource type="Script" uid="uid://2kr6u2d4saua" path="res://Player/States/hiding.gd" id="9_d7xyo"]
@@ -24,6 +25,7 @@
 [ext_resource type="Script" uid="uid://bk8dkw7xsc3ov" path="res://Player/States/looking_state.gd" id="14_7uipr"]
 [ext_resource type="Texture2D" uid="uid://bynhmsa4fhgsw" path="res://Player/Assets/walking/walk5.png" id="14_d7xyo"]
 [ext_resource type="PackedScene" uid="uid://dy355vnvds3b3" path="res://Misc/Sound/NoiseEmitter/NoiseEmitter.tscn" id="17_8sa4y"]
+[ext_resource type="Script" uid="uid://kh7vdbbxq1t2" path="res://Player/States/no_control_state.gd" id="17_hqjia"]
 [ext_resource type="AudioStream" uid="uid://b147mbc6bdkm2" path="res://assets/Music/shouldaCouldaWooda.ogg" id="22_u5tep"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_6vjpb"]
@@ -75,6 +77,7 @@ _data = {
 }
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1270243922 node_paths=PackedStringArray("state_machine", "sprite", "vision_cone", "vision_ray", "noise_emitter", "audio_listener", "ambient_music_player", "chase_music_player")]
+z_index = 10
 collision_layer = 2
 script = ExtResource("1_3qydi")
 state_machine = NodePath("StateMachine")
@@ -88,10 +91,11 @@ chase_music_player = NodePath("ChaseMusicPlayer")
 shoulda_coulda_wooda = ExtResource("22_u5tep")
 shouldnt_cant_wont = ExtResource("3_7uipr")
 
-[node name="StateMachine" type="Node" parent="." unique_id=1738993047 node_paths=PackedStringArray("idle_state", "walk_state", "sprint_state", "crouch_state", "idle_crouch_state", "tired_state", "idle_tired_state", "hiding_state", "looking_state", "starting_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=1738993047 node_paths=PackedStringArray("idle_state", "walk_state", "walk_cutscene_state", "sprint_state", "crouch_state", "idle_crouch_state", "tired_state", "idle_tired_state", "hiding_state", "looking_state", "no_control_state", "starting_state")]
 script = ExtResource("2_q3lat")
 idle_state = NodePath("Idle")
 walk_state = NodePath("Walk")
+walk_cutscene_state = NodePath("WalkCutscene")
 sprint_state = NodePath("Sprint")
 crouch_state = NodePath("Crouch")
 idle_crouch_state = NodePath("CrouchIdle")
@@ -99,6 +103,7 @@ tired_state = NodePath("Tired")
 idle_tired_state = NodePath("TiredIdle")
 hiding_state = NodePath("Hiding")
 looking_state = NodePath("Looking")
+no_control_state = NodePath("NoControl")
 starting_state = NodePath("Idle")
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=574236878]
@@ -112,6 +117,9 @@ noise_radius = 5.0
 animation_name = "walk"
 while_in_state_sounds = Array[AudioStream]([ExtResource("5_3nb2p")])
 while_in_state_repeat_sound_after_seconds = 0.6
+
+[node name="WalkCutscene" type="Node" parent="StateMachine" unique_id=1292943322]
+script = ExtResource("8_s0mko")
 
 [node name="Sprint" type="Node" parent="StateMachine" unique_id=710891960 node_paths=PackedStringArray("sprint_timer")]
 script = ExtResource("6_vlldt")
@@ -170,10 +178,14 @@ metadata/_custom_type_script = "uid://cassrqvrdwror"
 [node name="LookingTimer" type="Timer" parent="StateMachine/Looking" unique_id=995170608]
 one_shot = true
 
+[node name="NoControl" type="Node" parent="StateMachine" unique_id=358613143]
+script = ExtResource("17_hqjia")
+metadata/_custom_type_script = "uid://cassrqvrdwror"
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=588589472]
 rotation = 1.5707964
 sprite_frames = SubResource("SpriteFrames_6vjpb")
-animation = &"idle"
+animation = &"walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1745684916]
 shape = SubResource("CircleShape2D_ygdov")
