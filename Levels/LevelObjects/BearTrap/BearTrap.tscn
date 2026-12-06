@@ -13,6 +13,7 @@ radius = 44.187946
 height = 147.19208
 
 [node name="BearTrap" type="Area2D" unique_id=130429139]
+z_index = -1
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_84nsv")
