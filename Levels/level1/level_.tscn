@@ -660,16 +660,16 @@ zoom = Vector2(0.35, 0.35)
 
 [node name="Sprite2D" type="Sprite2D" parent="EdgeGradients" unique_id=790978256]
 z_index = 1
-position = Vector2(600.00006, 728)
+position = Vector2(4483.83, 339.22882)
 rotation = -1.6705639
-scale = Vector2(1.969969, 7670.163)
+scale = Vector2(1.969969, 15476.642)
 texture = SubResource("GradientTexture1D_v8lnh")
 
 [node name="Sprite2D3" type="Sprite2D" parent="EdgeGradients" unique_id=760313825]
 z_index = 1
-position = Vector2(7664, 55.999832)
+position = Vector2(5324.8906, 896.22406)
 rotation = -1.9156497
-scale = Vector2(2.5876524, 7670.163)
+scale = Vector2(2.5876524, 12641.041)
 texture = SubResource("GradientTexture1D_kitf8")
 
 [node name="Sprite2D4" type="Sprite2D" parent="EdgeGradients" unique_id=973644982]
@@ -688,16 +688,16 @@ texture = SubResource("GradientTexture1D_v3rgt")
 
 [node name="Sprite2D6" type="Sprite2D" parent="EdgeGradients" unique_id=101082966]
 z_index = 1
-position = Vector2(12475.726, -17790.81)
+position = Vector2(12925.873, -16611.373)
 rotation = -3.5061917
-scale = Vector2(3.0909355, 14138.201)
+scale = Vector2(3.0909355, 16663.041)
 texture = SubResource("GradientTexture1D_766le")
 
 [node name="Sprite2D7" type="Sprite2D" parent="EdgeGradients" unique_id=976264714]
 z_index = 1
-position = Vector2(8230.076, -18312.818)
+position = Vector2(4534.7705, -17762.672)
 rotation = -4.8601804
-scale = Vector2(3.3290102, 16065.107)
+scale = Vector2(3.3290102, 23537.174)
 texture = SubResource("GradientTexture1D_lia7v")
 
 [node name="Sprite2D8" type="Sprite2D" parent="EdgeGradients" unique_id=78724198]
@@ -723,9 +723,9 @@ texture = SubResource("GradientTexture1D_iry5w")
 
 [node name="Sprite2D2" type="Sprite2D" parent="EdgeGradients" unique_id=2009091069]
 z_index = 1
-position = Vector2(-4324.7583, -660.9833)
+position = Vector2(-3031.9243, 606.0426)
 rotation = -0.7954797
-scale = Vector2(4.508402, 7670.163)
+scale = Vector2(4.508402, 11290.536)
 texture = SubResource("GradientTexture1D_83xjd")
 
 [node name="BearTraps" type="Node" parent="." unique_id=1362737543]
@@ -882,6 +882,7 @@ position = Vector2(56, 104)
 shape = SubResource("RectangleShape2D_nl8pl")
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=542843094]
+
 [node name="photoTaking" parent="." unique_id=1945300386 node_paths=PackedStringArray("player", "cryptid") instance=ExtResource("27_766le")]
 position = Vector2(-19760, 2000)
 player = NodePath("../CharacterBody2D")
