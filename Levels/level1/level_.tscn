@@ -340,6 +340,7 @@ tile_map_data = PackedByteArray("AAAHAO3/AwAEAAIAAAAHAO7/BQAAAAQAAAAHAO//BQAAAAU
 tile_set = ExtResource("4_fruju")
 
 [node name="CharacterBody2D" parent="." unique_id=1270243922 node_paths=PackedStringArray("cryptid") instance=ExtResource("5_pyt0i")]
+z_index = 0
 rotation = -1.5707964
 cryptid = NodePath("../BigFoot")
 
