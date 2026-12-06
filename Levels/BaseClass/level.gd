@@ -72,5 +72,9 @@ func _on_checkpoint_body_entered(body):
 
 
 func _on_end_trigger_body_entered(body: Node2D) -> void:
-	if photo_taker.photo_taken:
+	if photo_taker.photoTaken:
+		get_tree().paused = true
+		animation_player.play("fade_out")
+		await animation_player.animation_finished
+		get_tree().paused = false
 		get_tree().call_deferred("change_scene_to_packed", game_win)

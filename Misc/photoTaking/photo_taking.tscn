@@ -98,6 +98,7 @@ stream = ExtResource("8_bykxn")
 [node name="Timer" type="Timer" parent="." unique_id=1763608895]
 process_mode = 3
 wait_time = 15.0
+one_shot = true
 ignore_time_scale = true
 
 [node name="heartbeat" type="AudioStreamPlayer" parent="." unique_id=264787216]

@@ -180,6 +180,7 @@ one_shot = true
 
 [node name="NoControl" type="Node" parent="StateMachine" unique_id=358613143]
 script = ExtResource("17_hqjia")
+animation_name = "idle"
 metadata/_custom_type_script = "uid://cassrqvrdwror"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=588589472]
