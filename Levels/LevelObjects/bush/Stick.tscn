@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://cokt4h0le0gfx" path="res://Levels/LevelObjects/SticksAndLeaves/Sounds/branch_break.wav" id="2_f38eb"]
 [ext_resource type="PackedScene" uid="uid://dy355vnvds3b3" path="res://Misc/Sound/NoiseEmitter/NoiseEmitter.tscn" id="3_f38eb"]
 [ext_resource type="PackedScene" uid="uid://batpdf2l456bm" path="res://Levels/LevelObjects/SticksAndLeaves/Particles/StickParticle.tscn" id="3_glw8s"]
+[ext_resource type="Material" uid="uid://cem05lj7fpwjp" path="res://Levels/test_level/Materials/hiddenMaterial.tres" id="4_jk3tp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6vjpb"]
 size = Vector2(200, 200)
@@ -19,6 +20,7 @@ object_particle = ExtResource("3_glw8s")
 noise_emitter = NodePath("NoiseEmitter")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1056970195]
+material = ExtResource("4_jk3tp")
 texture = ExtResource("2_7i70j")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1844783671]
