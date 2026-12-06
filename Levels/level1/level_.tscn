@@ -804,13 +804,15 @@ position = Vector2(1133, -12121)
 [node name="FogEffect" type="Node" parent="." unique_id=587674575]
 
 [node name="Fog" parent="FogEffect" unique_id=15985569 node_paths=PackedStringArray("texture", "player") instance=ExtResource("23_pyt0i")]
+z_index = 11
 position = Vector2(5235, -149)
 scale = Vector2(113.60087, 126.86546)
 texture = NodePath("../fogVisual")
 player = NodePath("../../CharacterBody2D")
+fogOpacity = 0.2
 
 [node name="fogVisual" type="TextureRect" parent="FogEffect" unique_id=924479672]
-z_index = 5
+z_index = 11
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
