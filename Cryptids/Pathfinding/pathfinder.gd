@@ -72,8 +72,11 @@ func get_global_path(from: Vector2, to: Vector2) -> PackedVector2Array:
 	
 	if not astar_grid.region.has_point(from_cell) or not astar_grid.region.has_point(to_cell):
 		return PackedVector2Array()
+	
 	if astar_grid.is_point_solid(to_cell):
-		return PackedVector2Array()
+		to_cell = nearest_open_cell(to_cell)
+		if to_cell == NO_NEARBY_CELL:
+			return PackedVector2Array()
 	
 	if astar_grid.is_point_solid(from_cell):
 		from_cell = nearest_open_cell(from_cell)
@@ -119,7 +122,7 @@ func count_walls_between(from: Vector2, to: Vector2) -> int:
 		if astar_grid.region.has_point(cell) and astar_grid.is_point_solid(cell):
 			count += 1
 	return count
-	
+
 func get_path_to_adjacent(from: Vector2, to_solid: Vector2) -> PackedVector2Array:
 	var target_cell: Vector2i = layer.local_to_map(layer.to_local(to_solid))
 	var best_path := PackedVector2Array()
