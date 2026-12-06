@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://ds8f44a6n4js3" path="res://Light/fog.tscn" id="23_pyt0i"]
 [ext_resource type="Texture2D" uid="uid://8qch6dinbra5" path="res://Player/PhotoButtonIndicator/E_button.png" id="23_vntnk"]
 [ext_resource type="Texture2D" uid="uid://ce8fv8ayn7ki0" path="res://Player/PhotoButtonIndicator/R_button.png" id="24_v3rgt"]
+[ext_resource type="PackedScene" uid="uid://dfoih8srgs7gq" path="res://Misc/photoTaking/photo_taking.tscn" id="27_766le"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nl8pl"]
 bg_color = Color(0, 0, 0, 1)
@@ -881,6 +882,10 @@ position = Vector2(56, 104)
 shape = SubResource("RectangleShape2D_nl8pl")
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=542843094]
+[node name="photoTaking" parent="." unique_id=1945300386 node_paths=PackedStringArray("player", "cryptid") instance=ExtResource("27_766le")]
+position = Vector2(-19760, 2000)
+player = NodePath("../CharacterBody2D")
+cryptid = NodePath("../BigFoot")
 
 [connection signal="body_entered" from="Checkpoints/Checkpoint1" to="." method="_on_checkpoint_body_entered"]
 [connection signal="body_entered" from="Checkpoints/Checkpoint2" to="." method="_on_checkpoint_body_entered"]
