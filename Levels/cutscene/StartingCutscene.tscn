@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://bo42y2jkb7vq0"]
+
+[ext_resource type="Texture2D" path="res://Levels/cutscene/assets/tree_overlay.png" id="1_7mdyf"]
+[ext_resource type="Texture2D" path="res://Levels/cutscene/assets/car.png" id="1_ge01t"]
+[ext_resource type="Script" path="res://Levels/cutscene/starting_cutscene.gd" id="1_rbfot"]
+[ext_resource type="Texture2D" path="res://Levels/cutscene/assets/cutscene_bg.jpeg" id="1_wd5oa"]
+
+[sub_resource type="Animation" id="Animation_wkf1d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("car:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(717.00006, -162.99997)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("car:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_rcjak"]
+resource_name = "car"
+length = 1.7666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("car:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.6),
+"transitions": PackedFloat32Array(1, 1.1486961),
+"update": 0,
+"values": [Vector2(717.00006, -162.99997), Vector2(700, 340)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("car:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.6),
+"transitions": PackedFloat32Array(12.995985),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_0cto8"]
+resource_name = "car_exit"
+length = 1.9333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("car:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.001, 1.8333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(698, 339), Vector2(691, 814)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("car:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.001, 1.8666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_awh84"]
+_data = {
+&"RESET": SubResource("Animation_wkf1d"),
+&"car_enter": SubResource("Animation_rcjak"),
+&"car_exit": SubResource("Animation_0cto8")
+}
+
+[node name="StartingCutscene" type="Node2D" unique_id=204145100]
+script = ExtResource("1_rbfot")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=589704474]
+libraries/ = SubResource("AnimationLibrary_awh84")
+
+[node name="car" type="Sprite2D" parent="." unique_id=304747585]
+z_index = 2
+position = Vector2(717.00006, -162.99997)
+scale = Vector2(0.37914354, 0.37914354)
+texture = ExtResource("1_ge01t")
+
+[node name="Tree_overlay" type="Sprite2D" parent="." unique_id=1040060389]
+z_index = 1
+position = Vector2(576, 327.25003)
+scale = Vector2(0.38599995, 0.44700003)
+texture = ExtResource("1_7mdyf")
+
+[node name="bg" type="Sprite2D" parent="." unique_id=1232512835]
+position = Vector2(577.5, 325.00003)
+scale = Vector2(0.38499996, 0.438)
+texture = ExtResource("1_wd5oa")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
