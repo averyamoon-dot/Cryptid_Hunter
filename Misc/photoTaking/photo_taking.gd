@@ -4,13 +4,12 @@ extends Node2D
 @export var player: CharacterBody2D
 @export var cryptid: CharacterBody2D
 
+@export var flash_sound: AudioStream
+@export var heartbeat: AudioStreamPlayer
+
 @onready var camera: Camera2D = $Camera2D
 @onready var flash = $Camera2D/cameraFlash
 @export var cameraArea: Area2D
-
-@onready var sound = $flashsound
-
-@onready var heartbeat = $heartbeat
 
 @onready var timer = $Timer
 @onready var label1: Label = $Camera2D/Label
@@ -20,6 +19,7 @@ extends Node2D
 var photoMode = false
 
 var goodFraming = false
+var heartbeat_player: AudioStreamPlayer
 
 func _ready() -> void:
 	flash.modulate.a = 0.0
@@ -48,14 +48,13 @@ func _on_timer_timeout():
 func takePhoto():
 	print("takingPhoto")
 	flash.modulate.a = 1.0
-	sound.play()
+	AudioController.play_sound(flash_sound)
 	var tween = create_tween()
 	tween.tween_property(flash, "modulate:a", 0.0, 0.5)
 	await tween.finished
 	if goodFraming:
 		photoTaken = true
 	cryptid.state_machine.change_state(cryptid.state_machine.roar_state)
-	AudioController.play_sound(heartbeat)
 	exit()
 
 func enter():
@@ -73,6 +72,7 @@ func exit():
 	get_tree().paused = false
 	timer.stop()
 	heartbeat.stop()
+	#heartbeat.stop()
 	player.camera.make_current()
 
 func _on_bigfoot_area_area_entered(area: Area2D) -> void:

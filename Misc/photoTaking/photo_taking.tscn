@@ -8,14 +8,17 @@
 [ext_resource type="Material" uid="uid://cem05lj7fpwjp" path="res://Levels/test_level/Materials/hiddenMaterial.tres" id="6_d16f3"]
 [ext_resource type="Texture2D" uid="uid://bfyoaepxevgqj" path="res://Misc/photoTaking/Assets/bigfoot_cameraminigame (1).png" id="7_bykxn"]
 [ext_resource type="AudioStream" uid="uid://qfic787rkv5v" path="res://Misc/photoTaking/Assets/Adobe-Express-cameraFlash.mp3" id="8_bykxn"]
+[ext_resource type="AudioStream" uid="uid://cxngtukgrlhsv" path="res://Misc/photoTaking/Assets/freesound_community-hear-race-and-give-out-78043.mp3" id="9_nv77s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bykxn"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bykxn"]
 
-[node name="photoTaking" type="Node2D" unique_id=1945300386 node_paths=PackedStringArray("cameraArea")]
+[node name="photoTaking" type="Node2D" unique_id=1945300386 node_paths=PackedStringArray("heartbeat", "cameraArea")]
 process_mode = 3
 script = ExtResource("1_fxoc4")
+flash_sound = ExtResource("8_bykxn")
+heartbeat = NodePath("heartbeat")
 cameraArea = NodePath("Camera2D/cameraArea")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1474066022]
@@ -97,8 +100,9 @@ process_mode = 3
 wait_time = 15.0
 ignore_time_scale = true
 
-[node name="heartbeat" type="AudioStreamPlayer2D" parent="." unique_id=1854834471]
+[node name="heartbeat" type="AudioStreamPlayer" parent="." unique_id=264787216]
 process_mode = 3
+stream = ExtResource("9_nv77s")
 
 [connection signal="area_entered" from="BigFoot/BigfootArea" to="." method="_on_bigfoot_area_area_entered"]
 [connection signal="area_exited" from="BigFoot/BigfootArea" to="." method="_on_bigfoot_area_area_exited"]
