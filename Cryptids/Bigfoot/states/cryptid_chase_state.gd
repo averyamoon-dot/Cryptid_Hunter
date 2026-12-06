@@ -38,5 +38,4 @@ func process_physics(_delta) -> State:
 
 func deactivate():
 	super()
-	parent.player.exit_chase()
 	parent.clear_hiding_target()
