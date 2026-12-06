@@ -6,6 +6,8 @@ const TREE_POS: Vector2 = Vector2(6880.0, -12128.0)
 @export var player: Player
 @export var jumpscare: Node2D
 @export var game_over: PackedScene
+@export var game_win: PackedScene
+@export var photo_taker: Node2D
 @export var animation_player: AnimationPlayer
 @export var cutscene_player: AnimationPlayer
 @export_group("ButtonIndicators")
@@ -70,4 +72,5 @@ func _on_checkpoint_body_entered(body):
 
 
 func _on_end_trigger_body_entered(body: Node2D) -> void:
-	pass # Replace with function body.
+	if photo_taker.photo_taken:
+		get_tree().call_deferred("change_scene_to_packed", game_win)
