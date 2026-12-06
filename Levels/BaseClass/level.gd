@@ -67,3 +67,7 @@ func _on_checkpoint_body_entered(body):
 		print("hit checkpoint")
 		has_hit_checkpoint = true
 		SignalController.hit_checkpoint.emit(TREE_POS)
+
+
+func _on_end_trigger_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.

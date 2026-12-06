@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dcemk68tufpfe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_58i6i"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="EndingCutscene" type="Node2D" unique_id=469849030]
+
+[node name="Panel" type="Panel" parent="." unique_id=445690035]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 1160.0
+offset_bottom = 656.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_58i6i")
