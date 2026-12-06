@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bamn1bcm7j8oa"]
+
+[ext_resource type="Script" uid="uid://bss2fcunv7yti" path="res://Player/PhotoButtonIndicator/button_indicator.gd" id="1_f5f1f"]
+
+[node name="ButtonIndicator" type="Sprite2D" unique_id=2049182989]
+script = ExtResource("1_f5f1f")

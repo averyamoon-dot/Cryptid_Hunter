@@ -19,6 +19,7 @@
 [ext_resource type="AudioStream" uid="uid://lxp10vq8qkov" path="res://Cryptids/Bigfoot/Sounds/bigfoot_jumpscare2.wav" id="10_0ofex"]
 [ext_resource type="Texture2D" uid="uid://co0l55jge67lo" path="res://Cryptids/Bigfoot/assets/Walk/Bwalk2.png" id="10_kpjq4"]
 [ext_resource type="Texture2D" uid="uid://dq36guhgf7bia" path="res://Cryptids/Bigfoot/assets/Walk/Bwalk3.png" id="11_3q7mf"]
+[ext_resource type="Script" uid="uid://cu3n2wr70l8eq" path="res://Cryptids/Bigfoot/states/sprint_state.gd" id="11_nqvj2"]
 [ext_resource type="Texture2D" uid="uid://c8uhb4mbla70j" path="res://Cryptids/Bigfoot/assets/Walk/Bwalk4.png" id="12_qbnf7"]
 [ext_resource type="Texture2D" uid="uid://d30d10embuwft" path="res://Cryptids/Bigfoot/assets/Walk/Bwalk5.png" id="13_acjbv"]
 [ext_resource type="Texture2D" uid="uid://2whxjwhu0kda" path="res://Cryptids/Bigfoot/assets/Walk/Bwalk6.png" id="14_5mpya"]
@@ -100,13 +101,14 @@ ray_cast = NodePath("RayCast2D")
 collision = NodePath("CollisionShape2D")
 killzone = NodePath("Killzone")
 
-[node name="StateMachine" type="Node" parent="." unique_id=425256338 node_paths=PackedStringArray("idle_state", "wander_state", "search_state", "chase_state", "roar_state", "starting_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=425256338 node_paths=PackedStringArray("idle_state", "wander_state", "search_state", "chase_state", "roar_state", "sprint_state", "starting_state")]
 script = ExtResource("3_pnwrb")
 idle_state = NodePath("Idle")
 wander_state = NodePath("Wander")
 search_state = NodePath("Search")
 chase_state = NodePath("Chase")
 roar_state = NodePath("Roar")
+sprint_state = NodePath("Sprint")
 starting_state = NodePath("Wander")
 metadata/_custom_type_script = "uid://b6mvqlder4a5c"
 
@@ -164,6 +166,13 @@ metadata/_custom_type_script = "uid://b87orapy6g1dl"
 [node name="RoarTimer" type="Timer" parent="StateMachine/Roar" unique_id=1591412041]
 wait_time = 2.0
 one_shot = true
+
+[node name="Sprint" type="Node" parent="StateMachine" unique_id=1337282923]
+script = ExtResource("11_nqvj2")
+speed = 600.0
+animation_name = "chase"
+animation_speed = 1.2
+metadata/_custom_type_script = "uid://b87orapy6g1dl"
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=955450138]
 material = ExtResource("1_3q7mf")
