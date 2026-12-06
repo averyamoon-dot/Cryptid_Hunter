@@ -2,6 +2,10 @@ class_name Player
 extends CharacterBody2D
 
 signal player_died(killer: String)
+signal show_bush_button
+signal hide_bush_button
+signal show_photo_button
+signal hide_photo_button
 
 @export_category("Parameters")
 @export_group("Sprinting")
@@ -49,6 +53,7 @@ var roar_position: Vector2
 var cryptid_seen: bool = false
 var is_crouching: bool = false
 var sprite_base_scale: Vector2
+var photo_button_shown: bool = false
 
 func _ready() -> void:
 	SignalController.bigfoot_roar.connect(on_bigfoot_roar)
@@ -67,6 +72,22 @@ func _process(delta):
 	var weight = min(crouch_visual_speed * delta, 1.0)
 	sprite.scale = sprite.scale.lerp(sprite_target_scale, weight)
 	sprite.modulate = sprite.modulate.lerp(sprite_target_tint, weight)
+			
+	var cryptid_state = cryptid.state_machine.state
+	var should_show = cryptid_seen \
+	and cryptid_state != cryptid.state_machine.chase_state \
+	and cryptid_state != cryptid.state_machine.roar_state \
+	and state_machine.state != state_machine.hiding_state
+
+	if should_show != photo_button_shown:
+		photo_button_shown = should_show
+		if should_show:
+			show_photo_button.emit()
+		else:
+			hide_photo_button.emit()
+	
+	if is_hidden:
+		hide_bush_button.emit()
 
 func play_animation(animation_name: String, animation_speed) -> void: 
 	sprite.speed_scale = animation_speed
@@ -89,7 +110,8 @@ func update_facing(delta: float) -> void:
 			cryptid_seen = true
 		else:
 			cryptid_seen = false
-		
+	else:
+		cryptid_seen = false
 	
 	var target_angle: float = facing.angle()
 	var diff: float = angle_difference(vision_angle, target_angle)
@@ -137,11 +159,13 @@ func exit_chase() -> void:
 
 func _on_interaction_area_area_entered(area: Area2D) -> void:
 	if HideableObjects.hideableObjects.has(area):
+		show_bush_button.emit()
 		hiding_spot = area
 		area.light.visible = true
 
 func _on_interaction_area_area_exited(area: Area2D) -> void:
 	if hiding_spot == area:
+		hide_bush_button.emit()
 		area.light.visible = false
 		hiding_spot = null
 		

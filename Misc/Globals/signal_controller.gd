@@ -1,6 +1,6 @@
 extends Node
 
-@warning_ignore("unused_signal")
+@warning_ignore_start("unused_signal")
 signal noise_made(position: Vector2, radius: float, source: Node)
-@warning_ignore("unused_signal")
 signal bigfoot_roar(position: Vector2)
+signal hit_checkpoint(position: Vector2)

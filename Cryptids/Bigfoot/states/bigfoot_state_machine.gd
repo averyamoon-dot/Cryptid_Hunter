@@ -5,3 +5,4 @@ extends StateMachine
 @export var search_state : State
 @export var chase_state : State
 @export var roar_state : State
+@export var sprint_state : State

@@ -21,7 +21,6 @@ func process_input(_event : InputEvent) -> State:
 	return
 
 func process_physics(_delta) -> State:
-	print(tired_timer.time_left)
 	var input_direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	parent.velocity = input_direction * exhausted_speed
 	

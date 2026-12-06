@@ -50,6 +50,7 @@ var roar_available: bool = true
 func _ready() -> void:
 	killzone.body_entered.connect(_on_killzone_body_entered)
 	SignalController.noise_made.connect(on_noise_heard)
+	SignalController.hit_checkpoint.connect(player_hit_checkpoint)
 	
 	path_line.top_level = true
 	path_line.width = 4
@@ -206,3 +207,10 @@ func catch_hidden_player() -> void:
 
 func _on_roar_cooldown_timer_timeout() -> void:
 	roar_available = true
+	
+func set_starting_position(pos: Vector2) -> void:
+	starting_position = pos
+	
+func player_hit_checkpoint(pos: Vector2) -> void:
+	set_starting_position(pos)
+	state_machine.call_deferred("change_state",state_machine.sprint_state)
