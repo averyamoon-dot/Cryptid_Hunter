@@ -120,12 +120,13 @@ while_in_state_repeat_sound_after_seconds = 0.6
 
 [node name="WalkCutscene" type="Node" parent="StateMachine" unique_id=1292943322]
 script = ExtResource("8_s0mko")
+noise_radius = 1.0
 
 [node name="Sprint" type="Node" parent="StateMachine" unique_id=710891960 node_paths=PackedStringArray("sprint_timer")]
 script = ExtResource("6_vlldt")
 sprint_speed = 550.0
 sprint_timer = NodePath("SprintTimer")
-noise_radius = 10.0
+noise_radius = 15.0
 animation_name = "walk"
 animation_speed = 1.5
 while_in_state_sounds = Array[AudioStream]([ExtResource("5_3nb2p")])
@@ -140,8 +141,11 @@ one_shot = true
 [node name="Crouch" type="Node" parent="StateMachine" unique_id=137848176]
 script = ExtResource("7_s1rgi")
 crouch_speed = 250.0
+noise_radius = 1.0
 animation_name = "walk"
 animation_speed = 0.8
+while_in_state_sounds = Array[AudioStream]([ExtResource("5_3nb2p")])
+while_in_state_repeat_sound_after_seconds = 0.7
 
 [node name="CrouchIdle" type="Node" parent="StateMachine" unique_id=297867420]
 script = ExtResource("10_yifbt")
@@ -150,8 +154,11 @@ metadata/_custom_type_script = "uid://cassrqvrdwror"
 [node name="Tired" type="Node" parent="StateMachine" unique_id=630689001 node_paths=PackedStringArray("tired_timer")]
 script = ExtResource("8_j23h2")
 tired_timer = NodePath("TiredTimer")
+noise_radius = 5.0
 animation_name = "walk"
 animation_speed = 0.75
+while_in_state_sounds = Array[AudioStream]([ExtResource("5_3nb2p")])
+while_in_state_repeat_sound_after_seconds = 0.7
 
 [node name="TiredTimer" type="Timer" parent="StateMachine/Tired" unique_id=1742557597]
 wait_time = 4.0
