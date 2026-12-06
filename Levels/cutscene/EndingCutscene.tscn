@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dcemk68tufpfe"]
 
-[ext_resource type="Texture2D" uid="uid://cdwbuq06orxbq" path="res://Levels/pause_screen/notebookPaper.jpeg" id="1_fxjdo"]
+[ext_resource type="Texture2D" uid="uid://b5ka7olw2na4h" path="res://Levels/cutscene/assets/ending_cutscene_newspaper.jpeg" id="1_fxjdo"]
 
 [sub_resource type="GDScript" id="GDScript_3nfm2"]
 script/source = "extends Node2D
@@ -29,7 +29,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/path = NodePath("Newspaper:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -37,6 +37,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(560, 312)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Newspaper:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
 }
 
 [sub_resource type="Animation" id="Animation_qfcrd"]
@@ -91,7 +103,7 @@ length = 15.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/path = NodePath("Newspaper:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -101,12 +113,55 @@ tracks/0/keys = {
 "values": [Vector2(560, 360), Vector2(560, 360), Vector2(560, -200)]
 }
 
+[sub_resource type="Animation" id="Animation_fxjdo"]
+resource_name = "scroll_page_2"
+length = 17.866667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Newspaper:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 15.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(618, 1432), Vector2(569, -766)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Newspaper:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 15.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(17.133333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"end_game"
+}]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_paebr"]
 _data = {
 &"RESET": SubResource("Animation_lic0h"),
 &"fade_in": SubResource("Animation_qfcrd"),
 &"fade_out": SubResource("Animation_bgxqv"),
-&"scroll_page": SubResource("Animation_j22cb")
+&"scroll_page": SubResource("Animation_j22cb"),
+&"scroll_page_2": SubResource("Animation_fxjdo")
 }
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rajix"]
@@ -122,18 +177,19 @@ offset_right = 1160.0
 offset_bottom = 656.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_58i6i")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=989921109]
+[node name="Newspaper" type="Sprite2D" parent="." unique_id=989921109]
 position = Vector2(560, 312)
-scale = Vector2(1.2749224, 1.2749224)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_fxjdo")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1426173090]
 libraries/ = SubResource("AnimationLibrary_paebr")
-autoplay = &"fade_in"
+autoplay = &"scroll_page_2"
 next/fade_in = &"scroll_page"
 next/scroll_page = &"fade_out"
 
 [node name="Panel2" type="Panel" parent="." unique_id=1249450606]
+visible = false
 z_index = 2
 z_as_relative = false
 offset_left = -8.0
