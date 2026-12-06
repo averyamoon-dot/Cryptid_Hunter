@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b5bt6reb78l5q"]
+
+[ext_resource type="Shader" uid="uid://38j3q326s03c" path="res://Levels/test_level/Materials/fog.gdshader" id="1_2fmpm"]
+
+[resource]
+shader = ExtResource("1_2fmpm")
+shader_parameter/saturation = 0.0
+shader_parameter/color_boost = 1.5

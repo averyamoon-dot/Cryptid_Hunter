@@ -38,6 +38,8 @@ var is_hidden = false
 
 @onready var holding_lantern = false
 
+@onready var light = $playerLight
+
 @onready var camera: Camera2D = $Camera2D
 
 var remaining_sprint_time: float
