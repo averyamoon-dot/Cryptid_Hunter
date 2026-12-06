@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dcemk68tufpfe"]
 
 [ext_resource type="Texture2D" uid="uid://b5ka7olw2na4h" path="res://Levels/cutscene/assets/ending_cutscene_newspaper.jpeg" id="1_fxjdo"]
+[ext_resource type="AudioStream" uid="uid://bkemlyrnv2uxo" path="res://Title/aboutToWill.ogg" id="2_lic0h"]
 
 [sub_resource type="GDScript" id="GDScript_3nfm2"]
 script/source = "extends Node2D
@@ -115,7 +116,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_fxjdo"]
 resource_name = "scroll_page_2"
-length = 17.866667
+length = 25.833334
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -123,7 +124,7 @@ tracks/0/path = NodePath("Newspaper:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 15.2),
+"times": PackedFloat32Array(0, 24.066668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(618, 1432), Vector2(569, -766)]
@@ -135,7 +136,7 @@ tracks/1/path = NodePath("Newspaper:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 15.2),
+"times": PackedFloat32Array(0, 24.166666),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 0.0]
@@ -147,7 +148,7 @@ tracks/2/path = NodePath(".")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(17.133333),
+"times": PackedFloat32Array(25.433332),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -197,3 +198,8 @@ offset_top = -8.0
 offset_right = 1160.0
 offset_bottom = 656.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_rajix")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1654536177]
+stream = ExtResource("2_lic0h")
+autoplay = true
+bus = &"Music"
