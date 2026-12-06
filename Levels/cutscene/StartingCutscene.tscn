@@ -2,7 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://dq8blr36470ce" path="res://Levels/cutscene/assets/tree_overlay.png" id="1_7mdyf"]
 [ext_resource type="Texture2D" uid="uid://20q6l7ucuxke" path="res://Levels/cutscene/assets/car.png" id="1_ge01t"]
+[ext_resource type="AudioStream" uid="uid://du2ejvstgrvsh" path="res://Player/Sounds/footsteps.wav" id="1_iuaei"]
 [ext_resource type="Texture2D" uid="uid://2vtaq6uqb603" path="res://Levels/cutscene/assets/cutscene_bg.jpeg" id="1_wd5oa"]
+[ext_resource type="AudioStream" uid="uid://d0su8701ckjdx" path="res://Levels/cutscene/assets/Car.wav" id="2_7byum"]
+[ext_resource type="AudioStream" uid="uid://b2q8w7bhvkyhj" path="res://Levels/cutscene/assets/dragon-studio-car-drive-by-whoosh-450445.mp3" id="2_8mw0g"]
 [ext_resource type="Texture2D" uid="uid://bo67u65dtaexy" path="res://Player/Assets/Pwalk1.png" id="2_awh84"]
 [ext_resource type="Texture2D" uid="uid://dxikeeuh42mlb" path="res://Player/Assets/Pwalk2.png" id="3_gh1lh"]
 [ext_resource type="Texture2D" uid="uid://deafma5xe3ygc" path="res://Player/Assets/Pwalk3.png" id="4_iuaei"]
@@ -13,8 +16,23 @@
 [sub_resource type="GDScript" id="GDScript_iuaei"]
 script/source = "extends Node2D
 
+@export var footstep_sound: AudioStream
+@export var car_enter_sound: AudioStream
+@export var car_away_sound: AudioStream
+
+var is_walking: bool = false
+
 func load_game():
 	get_tree().change_scene_to_file(\"res://Levels/level1/level_.tscn\")
+
+func play_footstep_sound() -> void:
+	AudioController.play_sound(footstep_sound, 0.9, 1.1)
+
+func play_car_driving_away_sound() -> void:
+	AudioController.play_sound(car_away_sound, 1, 1)
+	
+func play_car_entering_sound() -> void:
+	AudioController.play_sound(car_enter_sound, 1, 1)
 "
 
 [sub_resource type="Animation" id="Animation_wkf1d"]
@@ -129,7 +147,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.56666666, 0.7),
 "transitions": PackedFloat32Array(1, 1.3195041, 1),
 "update": 0,
-"values": [0.12217304763960307, 0.0, -0.24609142453120086]
+"values": [0.12217304763960309, 0.0, -0.2460914245312009]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -171,6 +189,20 @@ tracks/1/keys = {
 "update": 0,
 "values": [-0.2513274122871831, -0.28099800957108745, 0.3298672286269279]
 }
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play_car_driving_away_sound"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_awh84"]
 resource_name = "fade_in"
@@ -185,6 +217,20 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1.7411014, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play_car_entering_sound"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_hllk2"]
@@ -237,6 +283,29 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(0.46651664, 1),
 "update": 0,
 "values": [-1.5707964, 1.5707963267948966]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"play_footstep_sound"
+}, {
+"args": [],
+"method": &"play_footstep_sound"
+}, {
+"args": [],
+"method": &"play_footstep_sound"
+}, {
+"args": [],
+"method": &"play_footstep_sound"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_gh1lh"]
@@ -316,6 +385,41 @@ tracks/5/keys = {
 "method": &"load_game"
 }]
 }
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2, 4.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"play_footstep_sound"
+}, {
+"args": [],
+"method": &"play_footstep_sound"
+}, {
+"args": [],
+"method": &"play_footstep_sound"
+}, {
+"args": [],
+"method": &"play_footstep_sound"
+}, {
+"args": [],
+"method": &"play_footstep_sound"
+}, {
+"args": [],
+"method": &"play_footstep_sound"
+}, {
+"args": [],
+"method": &"play_footstep_sound"
+}, {
+"args": [],
+"method": &"play_footstep_sound"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_awh84"]
 _data = {
@@ -355,14 +459,17 @@ bg_color = Color(0, 0, 0, 1)
 
 [node name="StartingCutscene" type="Node2D" unique_id=204145100]
 script = SubResource("GDScript_iuaei")
+footstep_sound = ExtResource("1_iuaei")
+car_enter_sound = ExtResource("2_7byum")
+car_away_sound = ExtResource("2_8mw0g")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=589704474]
 libraries/ = SubResource("AnimationLibrary_awh84")
 autoplay = &"fade_in"
 next/car_enter = &"kid_walks out"
 next/car_exit = &"kid_walks out into forest"
-"next/kid_walks out" = &"car_exit"
 next/fade_in = &"car_enter"
+"next/kid_walks out" = &"car_exit"
 
 [node name="car" type="Sprite2D" parent="." unique_id=304747585]
 z_index = 2
