@@ -57,7 +57,7 @@ scale = Vector2(18, 18)
 shape = SubResource("CircleShape2D_bykxn")
 
 [node name="Label" type="Label" parent="Camera2D" unique_id=1889728082]
-z_index = 10
+z_index = 20
 offset_top = -303.0
 offset_right = 40.0
 offset_bottom = -280.0
