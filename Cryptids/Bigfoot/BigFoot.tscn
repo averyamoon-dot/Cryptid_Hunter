@@ -93,7 +93,6 @@ radius = 200.0
 z_index = 1
 collision_layer = 4
 script = ExtResource("1_5mpya")
-debug_line = true
 state_machine = NodePath("StateMachine")
 sprite = NodePath("Sprite2D")
 vision_cone = NodePath("VisionCone")
