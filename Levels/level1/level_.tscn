@@ -912,7 +912,6 @@ shape = SubResource("RectangleShape2D_nl8pl")
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=542843094]
 
 [node name="photoTaking" parent="." unique_id=1945300386 node_paths=PackedStringArray("player", "cryptid") instance=ExtResource("27_766le")]
-position = Vector2(-19760, 2000)
 player = NodePath("../CharacterBody2D")
 cryptid = NodePath("../BigFoot")
 

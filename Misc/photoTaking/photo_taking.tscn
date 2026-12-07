@@ -22,6 +22,10 @@ heartbeat = NodePath("heartbeat")
 cameraArea = NodePath("Camera2D/cameraArea")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1474066022]
+limit_left = -2000
+limit_top = -700
+limit_right = 2000
+limit_bottom = 700
 
 [node name="cameraFlash" type="ColorRect" parent="Camera2D" unique_id=950187249]
 modulate = Color(1, 1, 1, 0)
@@ -62,10 +66,11 @@ horizontal_alignment = 1
 [node name="backdrop" type="Node2D" parent="." unique_id=361962053]
 
 [node name="background" type="Sprite2D" parent="backdrop" unique_id=2085520136]
+z_index = 15
 texture = ExtResource("3_iloa1")
 
 [node name="foreground" type="Sprite2D" parent="backdrop" unique_id=1743475224]
-z_index = 1
+z_index = 15
 texture = ExtResource("4_bykxn")
 
 [node name="BigFoot" type="Node2D" parent="." unique_id=2043696623]

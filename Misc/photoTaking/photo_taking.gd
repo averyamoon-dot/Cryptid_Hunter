@@ -22,6 +22,7 @@ var goodFraming = false
 var heartbeat_player: AudioStreamPlayer
 
 func _ready() -> void:
+	self.visible = false
 	flash.modulate.a = 0.0
 	timer.timeout.connect(_on_timer_timeout)
 
@@ -29,6 +30,16 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if photoMode:
+		if camera.global_position.x > 1300:
+			camera.global_position.x = 1300
+		if camera.global_position.y > 200:
+			camera.global_position.y = 200
+		if camera.global_position.x < -1300:
+			camera.global_position.x = -1300
+		if camera.global_position.y < -200:
+			camera.global_position.y = -200
+			pass
+		self.visible = true
 		label1.text = str(snapped(timer.time_left, 0.1))
 		var input_direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 		camera.position += input_direction * cameraSpeed * delta
@@ -40,9 +51,13 @@ func _physics_process(delta: float) -> void:
 				exit()
 			else:
 				enter()
+	else: 
+		self.visible = false
 
 func _on_timer_timeout():
 	cryptid.state_machine.change_state(cryptid.state_machine.roar_state)
+	var direction1 = (player.global_position - cryptid.global_position).normalized()
+	cryptid.facing = direction1
 	exit()
 
 func takePhoto():
@@ -55,6 +70,8 @@ func takePhoto():
 	if goodFraming:
 		photoTaken = true
 	cryptid.state_machine.change_state(cryptid.state_machine.roar_state)
+	var direction2 = (player.global_position - cryptid.global_position).normalized()
+	cryptid.facing = direction2
 	exit()
 
 func enter():
